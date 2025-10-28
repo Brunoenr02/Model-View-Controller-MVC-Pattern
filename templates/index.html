@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVC To-Do List</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        .task-list { list-style: none; padding: 0; }
+        .task { margin-bottom: 8px; }
+        .completed { text-decoration: line-through; color: #888; }
+    </style>
+</head>
+<body>
+    <h1>My To-Do List</h1>
+
+    <form action="/add" method="POST">
+        <label for="task">New Task:</label>
+        <input type="text" id="task" name="description">
+        <button type="submit">Add Task</button>
+    </form>
+
+    <hr>
+
+    <h2>Current Tasks</h2>
+    <ul class="task-list">
+        {% for task in tasks %}
+            <li class="task {% if task.completed %}completed{% endif %}">
+                {{ task.description }}
+                
+                {% if not task.completed %}
+                    ( <a href="/complete/{{ task.id }}">Complete</a> )
+                {% endif %}
+            </li>
+        {% else %}
+            <li>No tasks yet!</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
